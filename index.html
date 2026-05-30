@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Municipality - Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Welcome overlay -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-left">
+        <h1>Welcome to <span class="brand-gradient">Municipality Admin</span></h1>
+        <p class="lead">A beautiful, fast, and modern dashboard to manage departments, employees, vehicles, projects and more.</p>
+        <div class="welcome-actions">
+          <button id="welcome-proceed" class="btn primary large">Proceed to Dashboard</button>
+          <button id="welcome-demo" class="btn ghost large">Take a quick tour</button>
+        </div>
+      </div>
+      <div class="welcome-right">
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="welcome-depts">—</div>
+            <div class="stat-label">Departments</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="welcome-emps">—</div>
+            <div class="stat-label">Employees</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="welcome-vehicles">—</div>
+            <div class="stat-label">Vehicles</div>
+          </div>
+        </div>
+        <div class="welcome-visual" aria-hidden="true">
+          <!-- colorful blob -->
+          <svg viewBox="0 0 400 300" class="blob">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+            </defs>
+            <g transform="translate(200,150)">
+              <path fill="url(#g1)" opacity="0.95" d="M80,-110C110,-78,133,-41,133,-3C133,34,110,68,81,97C52,125,26,147,-7,157C-40,168,-80,166,-113,143C-145,120,-170,76,-174,30C-178,-16,-160,-62,-129,-95C-98,-129,-49,-152,-6,-145C37,-138,74,-162,80,-110Z"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <button id="welcome-skip" class="welcome-skip" title="Skip welcome">Skip</button>
+  </div>
+
+  <div class="layout" id="main-layout" style="display:none">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div class="brand-text">
+          <div class="title">Municipality</div>
+          <div class="subtitle">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button data-view="departments" class="nav-btn active">Departments</button>
+        <button data-view="employees" class="nav-btn">Employees</button>
+        <button data-view="vehicles" class="nav-btn">Vehicles</button>
+        <button data-view="projects" class="nav-btn">Projects</button>
+        <button data-view="contractors" class="nav-btn">Contractors</button>
+        <button data-view="wards" class="nav-btn">Wards</button>
+        <button data-view="assignments" class="nav-btn">Assignments</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <small class="muted">Server</small>
+        <div class="server">http://localhost:4000</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="global-search" placeholder="Search (employees, departments, projects...)" />
+        </div>
+        <div class="top-actions">
+          <button id="refresh-btn" class="btn ghost">Refresh</button>
+          <button id="add-quick" class="btn primary">+ Quick Add</button>
+        </div>
+      </header>
+
+      <section id="app" class="app-area"></section>
+
+      <footer class="footer">
+        &copy; <span id="year"></span> Municipality Management
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // welcome proceed wiring
+    const overlay = document.getElementById('welcome-overlay');
+    const mainLayout = document.getElementById('main-layout');
+    document.getElementById('welcome-proceed').addEventListener('click', () => {
+      overlay.classList.add('exiting');
+      setTimeout(()=>{ overlay.style.display='none'; mainLayout.style.display='grid'; }, 550);
+    });
+    document.getElementById('welcome-skip').addEventListener('click', ()=> {
+      overlay.style.display='none'; mainLayout.style.display='grid';
+    });
+    document.getElementById('welcome-demo').addEventListener('click', ()=> {
+      alert('Quick tour: use the left nav to manage entities. Click Departments to see employees per department.');
+    });
+
+    // sidebar nav wiring: will call showView (app.js defines)
+    document.querySelectorAll('.nav-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if (typeof showView === 'function') showView(btn.dataset.view);
+      });
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', ()=>{
+      if(typeof refreshAll === 'function') refreshAll();
+    });
+    document.getElementById('add-quick').addEventListener('click', ()=>{
+      if (typeof showView === 'function') showView('employees');
+      setTimeout(()=>{ const el = document.querySelector('input[name="full_name"]'); if(el) el.focus(); }, 250);
+    });
+
+    // client search
+    document.getElementById('global-search').addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      if(!q){ document.querySelectorAll('tbody tr').forEach(r=>r.style.display=''); return; }
+      document.querySelectorAll('tbody tr').forEach(row=>{
+        const txt = row.textContent.toLowerCase();
+        row.style.display = txt.indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>

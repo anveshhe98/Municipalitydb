@@ -1,0 +1,261 @@
+/* ---------------- Root Theme ---------------- */
+:root{
+    --bg:#0f1724;
+    --panel:#0b1220;
+    --card:#111827;
+    --muted:#9aa5b1;
+    --accent1:#06b6d4;
+    --accent2:#7c3aed;
+    --glow:0 10px 40px rgba(124,58,237,0.15);
+    --radius:14px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto;
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+    height:100%;
+    margin:0;
+    background:linear-gradient(180deg,#061025 0%,#071428 40%, #071523 100%);
+    color:#e6eef6;
+}
+
+body{ padding:18px; }
+
+/* ---------------- Welcome Overlay ---------------- */
+.welcome-overlay{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:
+        radial-gradient(1200px 600px at 10% 20%, rgba(124,58,237,0.12), transparent 15%),
+        radial-gradient(1200px 600px at 90% 80%, rgba(6,182,212,0.08), transparent 15%);
+    transition:opacity .45s ease, transform .45s ease;
+    z-index:60;
+}
+
+.welcome-overlay.exiting{ opacity:0; transform:scale(.98); }
+
+.welcome-card{
+    width:min(1100px,96%);
+    display:flex; gap:22px;
+    padding:28px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(10px);
+    box-shadow:var(--glow), 0 8px 30px rgba(0,0,0,.4);
+}
+
+/* ---------------- Welcome Left ---------------- */
+.brand-gradient{
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.welcome-left h1{
+    margin:0; font-size:34px; line-height:1.02;
+}
+
+.welcome-left .lead{
+    margin-top:8px; color:var(--muted); font-size:15px;
+}
+
+.welcome-actions{
+    margin-top:18px; display:flex; gap:12px;
+}
+
+.btn{
+    padding:10px 14px;
+    border-radius:12px;
+    border:0;
+    cursor:pointer;
+    font-weight:800;
+    transition:0.2s;
+}
+
+.btn.primary{
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:white;
+    box-shadow:0 8px 30px rgba(124,58,237,0.2);
+}
+
+.btn.primary:hover{
+    filter:brightness(1.15);
+}
+
+.btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.08);
+    color:#dfeff6;
+}
+
+.btn.ghost:hover{
+    background:rgba(255,255,255,0.06);
+}
+
+/* ---------------- Layout ---------------- */
+.layout{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:20px;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar{
+    background:rgba(255,255,255,0.03);
+    padding:18px;
+    border-radius:var(--radius);
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+
+.brand{
+    display:flex; gap:12px; align-items:center;
+}
+
+.logo{
+    width:44px; height:44px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    display:grid; place-items:center;
+    font-weight:800; color:white; font-size:18px;
+}
+
+.brand-text .title{ font-weight:800; }
+.brand-text .subtitle{ color:var(--muted); font-size:12px; }
+
+/* ---------------- Nav ---------------- */
+.nav{
+    margin-top:12px; display:flex; flex-direction:column; gap:8px;
+}
+
+.nav-btn{
+    background:transparent;
+    border:0;
+    padding:12px;
+    border-radius:12px;
+    text-align:left;
+    color:#dfeff6;
+    font-weight:700;
+    transition:all .15s;
+}
+
+.nav-btn:hover{ transform:translateX(6px); }
+
+.nav-btn.active{
+    background:linear-gradient(90deg, rgba(6,182,212,0.08), rgba(124,58,237,0.05));
+    color:white;
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* ---------------- Top Bar ---------------- */
+.topbar{
+    display:flex; justify-content:space-between; align-items:center;
+}
+
+.search input{
+    padding:10px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.03);
+    color:#eaf6fb;
+    width:260px;
+}
+
+.search input:focus{
+    outline:none;
+    border-color:var(--accent1);
+}
+
+/* ---------------- Main Card ---------------- */
+.card{
+    background:var(--card);
+    padding:16px;
+    border-radius:var(--radius);
+    box-shadow:var(--glow);
+}
+
+.card h2{
+    color:white;
+    margin:0 0 12px 0;
+}
+
+/* ---------------- Tables ---------------- */
+.table{
+    width:100%;
+    border-collapse:collapse;
+    color:#eaf6fb;
+}
+
+.table thead th{
+    padding:10px;
+    color:var(--muted);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.table tbody td{
+    padding:10px;
+    border-bottom:1px dashed rgba(255,255,255,0.05);
+}
+
+.table tbody tr:hover{
+    background:rgba(255,255,255,0.04);
+}
+
+/* ---------------- Dark Cards for Employee-in-Department ---------------- */
+.emp-dark-card{
+    padding:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(6px);
+    box-shadow:var(--glow);
+}
+
+/* ---------------- Form ---------------- */
+.form-row{
+    display:flex; gap:12px;
+}
+
+.field{
+    flex:1;
+    display:flex; flex-direction:column; gap:6px;
+}
+
+label{ color:var(--muted); font-size:13px; font-weight:700; }
+
+input,select,textarea{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    color:white;
+}
+
+textarea{ min-height:80px; resize:vertical; }
+
+/* ---------------- Horizontal Entities ---------------- */
+.horizontal-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.horizontal-item{
+    flex:0 0 260px;
+    background:rgba(255,255,255,0.03);
+    padding:14px;
+    border-radius:12px;
+    box-shadow:var(--glow);
+}
+
+/* ---------------- Utility ---------------- */
+.kv{ color:var(--muted); padding:6px; }
+
+.badge{
+    padding:6px 10px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:white;
+    border-radius:999px;
+    font-weight:800;
+}
